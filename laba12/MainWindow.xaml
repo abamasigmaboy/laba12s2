@@ -1,0 +1,36 @@
+﻿<Window x:Class="LabFileWPF.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Вариант 3 — Точные квадраты" Height="500" Width="700">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <ToolBar Grid.Row="0" Margin="5">
+            <Button Content="Открыть файл f" Command="{Binding OpenCommand}" Padding="10,3" Margin="3"/>
+            <Button Content="Обработать" Command="{Binding ProcessCommand}" Padding="10,3" Margin="3"/>
+            <Button Content="Сохранить файл g" Command="{Binding SaveCommand}" Padding="10,3" Margin="3"/>
+        </ToolBar>
+
+        <TextBlock Grid.Row="1" Text="Файл f (исходные числа):" FontWeight="Bold" Margin="5,5,5,0"/>
+        <DataGrid Grid.Row="1" ItemsSource="{Binding SourceNumbers}" 
+                  Margin="5,25,5,5" AutoGenerateColumns="False" IsReadOnly="True">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Число" Binding="{Binding}" Width="*"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+       
+        <TextBlock Grid.Row="2" Text="Файл g (точные квадраты):" FontWeight="Bold" Margin="5,5,5,0"/>
+        <DataGrid Grid.Row="3" ItemsSource="{Binding ResultNumbers}" 
+                  Margin="5,25,5,5" AutoGenerateColumns="False" IsReadOnly="True">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Число" Binding="{Binding}" Width="*"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</Window>
